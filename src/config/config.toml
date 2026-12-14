@@ -126,7 +126,7 @@
 [settings.navigationButton]
   enable = true
   label  = "Get in touch"
-  url    = "#contact"
+  url    = "#footer-with-contact"
 
 
 # OpenGraph Metadata
