@@ -1,36 +1,63 @@
 ---
 title: "About Jorge"
-metaDescription: "Platform & DevOps engineer with 12+ years of experience running production systems end to end — AWS, Terraform, Ansible, Kubernetes, CI/CD, DevSecOps and OAuth2 / OIDC. Ex-European Central Bank and European Commission."
+metaDescription: "Forward deployed AI engineer and AI platform engineer with 12+ years shipping production systems — agentic workflows (LangGraph, Claude Agent SDK, MCP), RAG, evaluation and guardrails on AWS, GCP, Kubernetes and Terraform. Ex-European Central Bank and European Commission."
 draft: false
 ---
 
 ## Hi, I'm Jorge.
 
-Hands-on platform and DevOps engineer with **12+ years of experience** building and running production systems end to end: infrastructure, delivery pipelines, security and the services on top. At **Co2Offset.ai** I designed and built the AWS infrastructure (ECS / Fargate, EC2, RDS, S3, Lambda, IAM; Kubernetes with Helm; Terraform multi-environment; Ansible) behind the data pipeline that passed the **Bureau Veritas** audit and unlocked **€2.5M of business**, with **SOC 2** and **ISO 27001** compliance. Three years inside the **European Central Bank**'s enterprise environment: Red Hat Linux, Bash, Python and PowerShell automation across Active Directory, CSP and TLS hardening and auditable operations; **CI/CD at the European Commission** in Brussels. Today I run my own production platforms on Docker, Linux and Terraform with test-gated pipelines, least-privilege deploys and health-checked services, and I build my own tooling — including an open-source MCP server for Docker, SSH and Kubernetes deployments.
+Forward deployed AI engineer and AI platform engineer with **12+ years** shipping production systems, now building **LLM-powered products and agentic systems end to end**: React and Flutter front ends, Python and TypeScript backends, and the cloud infrastructure underneath. I design agentic workflows (**LangGraph, Claude Agent SDK, MCP tools**), RAG pipelines (hybrid search on **Qdrant and Pinecone**), evaluation (**Langfuse** traces, cost tracking, evals on production logs) and guardrails: human approval on tool calls, least-privilege agents, short-lived scoped tokens and **ISO/IEC 42001** audit trails. Underneath: cloud-native backends on **AWS, Kubernetes and Terraform** at **Co2Offset.ai**, where the **Bureau Veritas** audit I led unlocked **€2.5M of business**; **CI/CD at the European Commission**; and three years in the **European Central Bank**'s Java / Spring environment.
+
+### AI products in production
+
+- **[Meshora](https://github.com/staminna/meshora)** — open-source control plane for MCP servers and a team of Claude agents; human Allow / Deny on tool calls, per-agent allowlists and spend caps.
+- **[Smart&Route](https://smartroute.varrho.com)** — self-hosted MCP gateway between AI agents and company tools; per-tool policy, phone approvals, 60-second signed JWTs and A2A.
+- **Exponent** — LangGraph agent with PostgreSQL checkpoints and Qdrant vector memory; hybrid-search RAG; local inference on llama.cpp.
+- **RAG assistant (chat.iamjorgenunes.com)** — LangChain RAG assistant over a knowledge base, traced in Langfuse.
+- **MDB Audio** — MCP server so agents operate the Directus backend; lead-finder agent for outreach.
+
+### How I build AI systems
+
+- **Agentic workflows**: multi-step agents that plan, call tools and delegate — LangGraph with state in PostgreSQL, Claude Agent SDK teams, and MCP servers exposing company tools and APIs.
+- **Context engineering**: prompts, instructions and skills that encode real runbooks (build → test → deploy → verify); each agent gets its own workspace, memory files and a scoped tool list.
+- **RAG & knowledge**: hybrid search over knowledge bases on Qdrant and Pinecone, vector memory for agents and a LangChain RAG assistant in production; local llama.cpp inference.
+- **Evaluation & feedback loops**: Langfuse traces, cost tracking and evals on production logs feed back into prompts and workflows; test suites behind enforced coverage gates.
+- **Guardrails**: human Allow / Deny on tool calls, per-agent tool allowlists, cost and turn caps, untrusted-input handling, short-lived scoped tokens and an audit trail of agent actions.
+
+### Forward deployed: working with the people who use it
+
+- **Co2Offset.ai**: requirements with the **European Space Agency**; first point of contact for the development teams and mentor to other engineers; led the Bureau Veritas audit of the pipeline.
+- **Keyprog**: sole release coordinator across six external parties, with runbooks and release plans; App Store and Play Store compliance.
+- **European Central Bank**: production migrations, escalated incidents and training of 1st- and 2nd-level support.
+- **European Commission**: scripted migrations with validation runs and planned cut-overs with rollback paths; no downtime for end users.
+
+### Client work in development
+
+- **[ROLED](https://dev.iamjorgenunes.com/)** — corporate site for a Portuguese audiovisual company (LED walls, stage lighting, PA): React single-page app in Portuguese and English, with product categories deep-linked into the client's online store. Preview build; production deploy pending.
+- **[Stage Box Show](https://stageshowbox.iamjorgenunes.com)** — site in English, Chinese and Portuguese for a Macau company that installs, maintains and repairs LED walls and makes the StageBox LED Series. Preview build; production deploy pending.
 
 ### Platforms I run in production
 
-- **keyprog.pt** — Directus + PostgreSQL + Redis in Docker Compose behind Nginx; GitHub Actions deploy as a non-root user with fast-forward-only merges; strict CSP with SHA-256 script hashes.
-- **api.romanceinroom.com** — e-commerce backend in Docker on a Linux VPS; API gateway (token hiding, rate limiting), hardened payment webhooks and reconciliation jobs.
-- **dev.mdbaudio.com · team.mdbaudio.com** — Next.js plus two Directus instances on Hetzner Linux; git-driven deploys, systemd services, Auth0 (OAuth2 / OIDC, RBAC).
-- **api.after.zone** — Go API serving 58,000+ events across 3,100+ cities; test-gated `linux/amd64` Docker deploys; ingestion monitored by AI agents.
-- **Exponent** — FastAPI / React / PostgreSQL / Redis / n8n microservices; Terraform-managed, health probes and SIGTERM draining.
+- **smartroute.varrho.com** — MCP gateway in Docker on Hetzner.
+- **keyprog.pt** — Directus + PostgreSQL + Redis in Docker Compose behind Nginx; GitHub Actions deploys as a non-root user with fast-forward-only merges.
+- **api.romanceinroom.com** — e-commerce API in Docker on a Linux VPS; API gateway (token hiding, rate limiting), hardened payment webhooks and reconciliation jobs.
+- **dev.mdbaudio.com · team.mdbaudio.com** — Next.js plus two Directus instances; Auth0 (OAuth2 / OIDC, RBAC).
+- **api.after.zone** — Go API serving 68,000+ events; test-gated `linux/amd64` Docker deploys; ingestion monitored by AI agents.
 
-### What I do
+### Open source
 
-- **Cloud & infrastructure as code**: AWS (ECS / Fargate, EC2, RDS, S3, Lambda, IAM) designed and provisioned with Terraform across multiple environments and configured with Ansible; Hetzner Linux VPS fleets.
-- **Containers & orchestration**: Docker and Compose with local/production parity; Kubernetes with Helm charts, Kustomize, Gateway API (Gloo / Envoy), auto-scaling and health probes — 400+ containerised microservice endpoints in production.
-- **CI/CD & release management**: GitHub Actions, GitLab and Jenkins with test-gated builds and enforced coverage gates; runbooks, release plans and store compliance; production migrations.
-- **DevSecOps & identity**: OAuth2 / OpenID Connect, JWT and RBAC (Auth0, Firebase); Active Directory; Content Security Policy, TLS, rate limiting, least-privilege deploy users and service tokens.
-- **Linux platform operations**: Red Hat and Ubuntu, systemd, Nginx and multi-vhost Apache, health probes, graceful shutdown, logging, incident response and escalated-incident diagnosis.
-- **Secure integrations**: payment webhooks verified against the provider's API with constant-time key comparison, anti-replay checks and fail-safe reconciliation; idempotent ERP invoicing; atomic reservations.
-- **Automation & agentic ops**: 200+ workflows covering CI/CD, ETL and event-driven ingestion; AI agents running infrastructure operations through MCP, with a LangGraph agent checkpointed in PostgreSQL and an audit trail aligned with ISO/IEC 42001.
+- **[Meshora](https://github.com/staminna/meshora)** (GitHub) — control plane for MCP servers and a team of Claude agents; 592 tests at 99.9% coverage.
+- **`cicd-mcp-pipeline`** (npm) — Docker and Kubernetes control across environments; environment diffing, health checks and API token rotation.
+- **`@staminna/directus-mcp-server`** (npm) — 97%+ test coverage behind enforced CI gates; runs on a least-privilege service token.
 
-### Open-source tooling I built
+### AI quality, trust & guardrails
 
-- **`cicd-mcp-pipeline`** (npm) — Docker (local and SSH-remote) and Kubernetes (Kustomize, Gateway API with Gloo / Envoy) control across local, staging and production; environment diffing, health checks, API token rotation and pre-deployment CI/CD validation.
-- **`@staminna/directus-mcp-server`** (npm) — 97%+ test coverage behind enforced CI coverage gates; runs on a least-privilege service token.
-- **AFTER MCP** — status of pulls from event APIs and ingestion operations for after.zone.
+- **Evaluation**: Langfuse tracing, cost tracking and agent evals on production logs.
+- **Human in the loop**: per-tool Allow / Approve / Block; approval for merge, deploy and destructive actions.
+- **Least privilege**: per-agent tool allowlists, cost and turn caps, 60-second signed JWTs.
+- **Untrusted input**: registry content handled as untrusted text; secrets write-only and never in git.
+- **Quality gates**: unit, integration and e2e suites behind enforced coverage gates.
+- **Audit**: agent actions logged; ISO/IEC 42001, SOC 2 and ISO 27001.
 
 ### Security & compliance
 
@@ -41,15 +68,15 @@ Hands-on platform and DevOps engineer with **12+ years of experience** building 
 
 ### Selected stack
 
-**Cloud & IaC**: AWS (ECS / Fargate, EC2, RDS, S3, Lambda, IAM), Terraform (multi-environment), Ansible; Hetzner Linux VPS · **Containers & orchestration**: Docker / Compose, Kubernetes, Helm, Kustomize, Gateway API (Gloo / Envoy) · **CI/CD**: GitHub Actions, GitLab, Jenkins; test-gated builds and enforced coverage gates (Vitest, Jest) · **Security & IAM**: OAuth2 / OpenID Connect, JWT, RBAC (Auth0, Firebase), Active Directory, CSP, TLS, rate limiting, least-privilege deploy users and service tokens, SOC 2 / ISO 27001 · **Scripting & languages**: Bash, Python, PowerShell; Go, Node.js / TypeScript · **Linux & operations**: Red Hat Linux, Ubuntu, systemd, Nginx and Apache (multi-vhost), health probes, graceful shutdown, logging and incident response · **Data**: PostgreSQL / PostGIS, Redis, MongoDB, Kafka, Elasticsearch.
+**AI & agents**: LangGraph, LangChain, Claude Agent SDK, MCP (servers, gateway, A2A), Claude Code skills, context and prompt engineering, n8n · **RAG & models**: Qdrant, Pinecone, hybrid search; Anthropic Claude; local models on llama.cpp and Ollama · **Evals & observability**: Langfuse; Prometheus, Grafana, Datadog · **Languages**: Python, TypeScript / Node.js, Java / Spring, Go, Kotlin, Rust, Dart, Bash · **Frontend & mobile**: React, Next.js, Vite, Flutter · **Cloud & delivery**: AWS (ECS / Fargate, EKS, RDS, S3, Lambda, IAM), GCP, Terraform, Docker, Kubernetes, Helm; GitHub Actions, GitLab, Jenkins · **Security**: OAuth2 / OIDC, JWT, RFC 8693, WebAuthn, RBAC; SOC 2, ISO 27001, ISO/IEC 42001 · **Data**: PostgreSQL / PostGIS, Oracle, Redis, MongoDB, Kafka, Elasticsearch.
 
-### Certification
+### Languages
 
-**AWS Certified DevOps Engineer – Professional** — in preparation.
+English — C1 · Portuguese — native.
 
 ### Availability
 
-Long-term engagement: freelance, B2B or contract; remote (CET), hybrid or relocation, including Brussels.
+Long-term engagement: remote (CET hours), hybrid or relocation.
 
 ### Where I am
 
