@@ -39,6 +39,7 @@
     "@preline/collapse": "^3.2.3",
     "@preline/overlay": "^3.2.3",
     "@preline/select": "^3.2.3",
+    "@w3c/webmcp-polyfill": "^0.2.2",
     "aos": "^2.3.4",
     "astro-swiper": "^2.2.1",
     "date-fns": "^4.1.0",

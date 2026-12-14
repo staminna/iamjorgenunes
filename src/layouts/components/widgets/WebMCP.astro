@@ -1,0 +1,139 @@
+---
+// WebMCP: exposes site tools to browser agents through `document.modelContext`.
+// Spec: https://github.com/webmachinelearning/webmcp
+// Polyfill: https://github.com/w3c-oss/webmcp-polyfill
+// The read tools answer from /webmcp-data.json (src/pages/webmcp-data.json.ts).
+---
+
+<script>
+  type SiteData = {
+    profile: Record<string, unknown>;
+    projects: Record<string, unknown>[];
+  };
+
+  // Download the polyfill only where the browser has no native WebMCP.
+  if (isSecureContext && !("modelContext" in document)) {
+    await import("@w3c/webmcp-polyfill/auto");
+  }
+
+  // Fetched once, and only when an agent first asks for it.
+  let siteData: Promise<SiteData> | undefined;
+  function loadSiteData() {
+    siteData ??= fetch("/webmcp-data.json")
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json() as Promise<SiteData>;
+      })
+      .catch((error) => {
+        siteData = undefined; // let the next call try again
+        throw error;
+      });
+    return siteData;
+  }
+
+  // Length limits for the contact form fields an agent may pre-fill.
+  const contactLimits = { name: 200, email: 254, message: 5000 } as const;
+  type ContactField = keyof typeof contactLimits;
+
+  // `modelContext` only exists in secure contexts (HTTPS or localhost).
+  const context = document.modelContext;
+  if (context) {
+    await context.registerTool({
+      name: "get-profile",
+      description:
+        "Get Jorge Nunes's professional profile: headline, summary, location, contact details (email, phone, LinkedIn, GitHub) and the link to his CV in PDF.",
+      annotations: { readOnlyHint: true },
+      execute: async () => (await loadSiteData()).profile,
+    });
+
+    await context.registerTool({
+      name: "list-projects",
+      description:
+        "List the projects in Jorge Nunes's portfolio. Each one has a title, a description, categories, details such as role, period and stack, and the URL of its page on this site.",
+      annotations: { readOnlyHint: true },
+      execute: async () => ({ projects: (await loadSiteData()).projects }),
+    });
+
+    await context.registerTool({
+      name: "start-contact",
+      description:
+        "Bring the contact form on this page into view and optionally pre-fill it. This tool never sends the message: the user reviews the form, completes the remaining required fields and submits it.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          name: { type: "string", description: "The sender's full name." },
+          email: {
+            type: "string",
+            description: "The sender's email address, for the reply.",
+          },
+          message: {
+            type: "string",
+            description: "The message to Jorge, in the user's own words.",
+          },
+        },
+      },
+      execute(input) {
+        const form = document.querySelector<HTMLFormElement>("#contact-form");
+        if (!form) {
+          return {
+            status: "unavailable",
+            detail:
+              "This page has no contact form. Call get-profile for Jorge's email address.",
+          };
+        }
+
+        // Validate everything before touching the form.
+        const values: Partial<Record<ContactField, string>> = {};
+        for (const key of Object.keys(contactLimits) as ContactField[]) {
+          const raw = (input as Record<string, unknown>)[key];
+          if (raw === undefined || raw === null || raw === "") continue;
+          if (typeof raw !== "string") {
+            return {
+              status: "invalid-input",
+              detail: `"${key}" must be a string.`,
+            };
+          }
+          const value = raw.trim();
+          if (value.length > contactLimits[key]) {
+            return {
+              status: "invalid-input",
+              detail: `"${key}" is too long: the limit is ${contactLimits[key]} characters.`,
+            };
+          }
+          values[key] = value;
+        }
+        if (values.email && !/^\S+@\S+\.\S+$/.test(values.email)) {
+          return {
+            status: "invalid-input",
+            detail: '"email" is not a valid email address.',
+          };
+        }
+
+        const fields: Record<
+          ContactField,
+          HTMLInputElement | HTMLTextAreaElement | null
+        > = {
+          name: form.querySelector<HTMLInputElement>('input[type="text"]'),
+          email: form.querySelector<HTMLInputElement>('input[type="email"]'),
+          message: form.querySelector<HTMLTextAreaElement>("textarea"),
+        };
+        const filled: ContactField[] = [];
+        for (const key of Object.keys(values) as ContactField[]) {
+          const field = fields[key];
+          if (!field) continue;
+          field.value = values[key] ?? "";
+          field.dispatchEvent(new Event("input", { bubbles: true }));
+          filled.push(key);
+        }
+
+        form.scrollIntoView({ behavior: "smooth", block: "center" });
+        return {
+          status: "ready-for-review",
+          filled,
+          detail:
+            "The contact form is on screen and nothing was sent. Ask the user to review it, complete the remaining required fields (subject and consent) and submit it.",
+        };
+      },
+    });
+  }
+</script>
