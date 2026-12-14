@@ -1,7 +1,15 @@
 ---
 title: "Certificates & Continuous Learning"
-metaDescription: "Certification and continuous learning applied in production: AWS DevOps Engineer – Professional (in preparation), Terraform, Kubernetes, CI/CD, IAM and compliance frameworks."
+metaDescription: "Certification and continuous learning applied in production: agentic AI and LLM engineering, AWS DevOps Engineer – Professional (in preparation), Terraform, Kubernetes, CI/CD, IAM and compliance frameworks."
 draft: false
+---
+
+## Agentic AI & LLM Engineering
+
+Applied in production: agentic workflows on LangGraph and the Claude Agent SDK, MCP servers and gateways, hybrid-search RAG on Qdrant and Pinecone, and evaluation with Langfuse traces, cost tracking and evals on production logs — the stack behind Meshora, Smart&Route and Exponent.
+
+`LangGraph` · `LangChain` · `Claude Agent SDK` · `MCP` · `RAG` · `Langfuse` — [modelcontextprotocol.io](https://modelcontextprotocol.io)
+
 ---
 
 ## AWS Certified DevOps Engineer – Professional
@@ -49,3 +57,10 @@ OAuth2 / OpenID Connect, JWT and RBAC with Auth0 and Firebase; Microsoft Active 
 Applied in production delivery: **SOC 2 Type II** and **ISO/IEC 27001** at Co2Offset.ai alongside the Bureau Veritas pipeline audit, **ISO/IEC 42001** (AI governance) for the Exponent audit trail, plus **ISO/IEC 30134** (ESG metrics for data centres), **CSA STAR** and **GDPR**.
 
 `SOC 2 Type II` · `ISO/IEC 27001` · `ISO/IEC 42001` · `ISO/IEC 30134` · `CSA STAR` · `GDPR` — [iso.org](https://www.iso.org)
+
+---
+
+## Course Certificates
+
+- **React & Redux** — Udemy · issued January 2020
+- **Microservices Software Architecture: Patterns and Techniques** — Udemy · issued October 2019

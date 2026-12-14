@@ -5,7 +5,7 @@ enable: true
 options:
   layout: "grid"
   appearance: "light"
-  limit: 12
+  limit: 15
 
 button:
   enable: false

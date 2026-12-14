@@ -1,7 +1,7 @@
 ---
 enable: true
 title: "Got a project on your mind?"
-description: "Looking for a platform engineer for your cloud infrastructure, Kubernetes, CI/CD pipelines or DevSecOps hardening? Send a message and I'll get back to you."
+description: "Looking for a forward deployed AI engineer or an AI platform engineer for agentic workflows, RAG, MCP integrations, cloud infrastructure, CI/CD or DevSecOps? Send a message and I'll get back to you."
 
 map:
   enable: false
@@ -64,20 +64,23 @@ form:
       dropdown:
         type: ""
         items:
-          - label: "Cloud infrastructure / AWS / Terraform"
-            value: "Cloud infrastructure / AWS / Terraform"
+          - label: "AI agents / agentic workflows / MCP"
+            value: "AI agents / agentic workflows / MCP"
+            selected: false
+          - label: "RAG, evaluation & guardrails"
+            value: "RAG, evaluation & guardrails"
+            selected: false
+          - label: "AI platform / cloud infrastructure (AWS, GCP, Terraform)"
+            value: "AI platform / cloud infrastructure (AWS, GCP, Terraform)"
             selected: false
           - label: "Kubernetes / Docker / containers"
             value: "Kubernetes / Docker / containers"
             selected: false
-          - label: "CI/CD & delivery pipelines"
-            value: "CI/CD & delivery pipelines"
+          - label: "CI/CD, DevSecOps & delivery"
+            value: "CI/CD, DevSecOps & delivery"
             selected: false
-          - label: "DevSecOps / identity / compliance"
-            value: "DevSecOps / identity / compliance"
-            selected: false
-          - label: "Platform & backend engineering"
-            value: "Platform & backend engineering"
+          - label: "Fullstack product engineering"
+            value: "Fullstack product engineering"
             selected: false
           - label: "Consulting / advisory"
             value: "Consulting / advisory"
