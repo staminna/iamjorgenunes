@@ -54,7 +54,8 @@ if (Array.isArray(information)) {
 
 <section class="overflow-hidden pt-16 md:pt-32">
   <div class="container">
-    <div class="mx-auto w-full max-w-6xl space-y-10 md:space-y-20">
+    {/* Full container width, so the content lines up with the footer. */}
+    <div class="w-full space-y-10 md:space-y-20">
       {
         Array.isArray(images) && images.length === 1 && (
           <OptimizedImage

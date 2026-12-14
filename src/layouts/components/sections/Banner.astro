@@ -63,7 +63,8 @@ const fontSize = titleSize ? fontSizeMap[titleSize] : fontSizeMap["display-1"];
 
 <section class="text-light mb-24 bg-black pt-52 md:mb-32">
   <div class="container">
-    <div class="mx-auto max-w-7xl space-y-7 text-center md:space-y-10">
+    {/* Full container width, so the intro lines up with the footer. */}
+    <div class="w-full space-y-7 text-center md:space-y-10">
       {
         title && (
           <h1
@@ -84,7 +85,7 @@ const fontSize = titleSize ? fontSizeMap[titleSize] : fontSizeMap["display-1"];
             data-aos="reveal-anim-top"
             data-aos-duration="1500"
             data-aos-delay="200"
-            class="mx-auto max-w-2xl space-y-6">
+            class="w-full space-y-6">
             {description && (
               <p
                 class="text-lg text-inherit opacity-80 [&_strong]:font-semibold [&_strong]:text-inherit"
@@ -105,7 +106,7 @@ const fontSize = titleSize ? fontSizeMap[titleSize] : fontSizeMap["display-1"];
               data-aos="reveal-anim-top"
               data-aos-delay="200"
               data-aos-duration="1500"
-              class="mx-auto max-w-2xl text-lg text-inherit opacity-80 [&_strong]:font-semibold [&_strong]:text-inherit"
+              class="w-full text-lg text-inherit opacity-80 [&_strong]:font-semibold [&_strong]:text-inherit"
               set:html={markdownify(description)}
             />
           )

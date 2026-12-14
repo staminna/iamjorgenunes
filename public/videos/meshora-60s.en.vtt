@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00.200 --> 00:10.153
+A hundred developers, each on their own editor. A different MCP config on every machine, tokens scattered across files, and nobody knows what the agents can reach.
+
+00:11.774 --> 00:16.243
+Meshora is one control plane for all of it. Open source, on your own machine.
+
+00:17.865 --> 00:23.005
+One list, synced to every editor with a single command. You see each change before it's written.
+
+00:24.626 --> 00:29.718
+Secrets live in a gitignored .env: write-only in the dashboard, and never shown in a diff.
+
+00:31.339 --> 00:36.104
+X-ray shows what each editor really has, what's actually used, and which keys are at risk.
+
+00:37.726 --> 00:45.448
+A team of Claude agents gets only the servers you pick. Every change waits for your Allow, with spending caps, each on its own git branch.
+
+00:47.069 --> 00:51.381
+Plus GitHub, costs, a knowledge base, skills, memories, health checks and updates.
+
+00:53.002 --> 00:56.207
+One list. Every editor. A team to work with.

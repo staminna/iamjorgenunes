@@ -27,20 +27,17 @@ Forward deployed AI engineer and AI platform engineer with **12+ years** shippin
 ### Forward deployed: working with the people who use it
 
 - **Co2Offset.ai**: requirements with the **European Space Agency**; first point of contact for the development teams and mentor to other engineers; led the Bureau Veritas audit of the pipeline.
-- **Keyprog**: sole release coordinator across six external parties, with runbooks and release plans; App Store and Play Store compliance.
 - **European Central Bank**: production migrations, escalated incidents and training of 1st- and 2nd-level support.
 - **European Commission**: scripted migrations with validation runs and planned cut-overs with rollback paths; no downtime for end users.
 
 ### Client work in development
 
-- **[ROLED](https://dev.iamjorgenunes.com/)** — corporate site for a Portuguese audiovisual company (LED walls, stage lighting, PA): React single-page app in Portuguese and English, with product categories deep-linked into the client's online store. Preview build; production deploy pending.
-- **[Stage Box Show](https://stageshowbox.iamjorgenunes.com)** — site in English, Chinese and Portuguese for a Macau company that installs, maintains and repairs LED walls and makes the StageBox LED Series. Preview build; production deploy pending.
+- **[ROLED](https://dev.iamjorgenunes.com/)** — bilingual (PT / EN) website and multi-currency online shop for a Portuguese company supplying LED wall panels, professional lighting and PA equipment: services, about, contact and a shop with country and currency selection across 16 European markets. Final development; preview build.
+- **[Stage Box Show](https://stageshowbox.iamjorgenunes.com)** — trilingual (EN / 中文 / PT) website for a Macau company founded in 2018 that installs, maintains and repairs LED walls and makes its own StageBox LED Series: services, product catalogue, portfolio, showreel and contact. Final development; preview build.
 
 ### Platforms I run in production
 
 - **smartroute.varrho.com** — MCP gateway in Docker on Hetzner.
-- **keyprog.pt** — Directus + PostgreSQL + Redis in Docker Compose behind Nginx; GitHub Actions deploys as a non-root user with fast-forward-only merges.
-- **api.romanceinroom.com** — e-commerce API in Docker on a Linux VPS; API gateway (token hiding, rate limiting), hardened payment webhooks and reconciliation jobs.
 - **dev.mdbaudio.com · team.mdbaudio.com** — Next.js plus two Directus instances; Auth0 (OAuth2 / OIDC, RBAC).
 - **api.after.zone** — Go API serving 68,000+ events; test-gated `linux/amd64` Docker deploys; ingestion monitored by AI agents.
 
@@ -48,7 +45,10 @@ Forward deployed AI engineer and AI platform engineer with **12+ years** shippin
 
 - **[Meshora](https://github.com/staminna/meshora)** (GitHub) — control plane for MCP servers and a team of Claude agents; 592 tests at 99.9% coverage.
 - **`cicd-mcp-pipeline`** (npm) — Docker and Kubernetes control across environments; environment diffing, health checks and API token rotation.
-- **`@staminna/directus-mcp-server`** (npm) — 97%+ test coverage behind enforced CI gates; runs on a least-privilege service token.
+- **[`@staminna/directus-mcp-server`](https://github.com/staminna/mcp-server-claude)** (npm) — 34 typed tools that let an agent run a Directus 12 backend; 97%+ test coverage behind enforced CI gates; runs on a least-privilege service token.
+- **[`langchain-rag-kb`](https://github.com/staminna/langchain-rag-kb)** (GitHub) — self-hosted knowledge-base chatbot: LangGraph, llama.cpp on CPU, BM25 search and optional Langfuse tracing.
+- **[`@staminna/directus-extension-typeform`](https://www.npmjs.com/package/@staminna/directus-extension-typeform)** (npm) — two-way Typeform integration for Directus: one-shot form import, Flow operations and signed webhook sync.
+- **[RAG over PDFs](https://github.com/staminna/RAG-PDF-LangGraph-plus-LangChain)** (GitHub) — LangGraph and LangChain retrieval application over PDF documents, with a CLI and a LangGraph server.
 
 ### AI quality, trust & guardrails
 
